@@ -10,6 +10,7 @@ function formatRequest(record) {
     email: record.email,
     phone: record.phone || null,
     service: record.service || null,
+    technology: record.technology || null,
     message: record.message,
     status: record.status,
     created_at: record.created_at instanceof Date ? record.created_at.toISOString() : record.created_at

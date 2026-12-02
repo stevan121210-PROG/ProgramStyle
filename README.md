@@ -59,3 +59,5 @@ Para migrar contenido y solicitudes existentes, configura `MONGODB_URI` y `SUPAB
 ## Publicación
 
 Cada push a `main` inicia un deployment de Vercel cuando el repositorio está conectado al proyecto. GitHub Pages ya no es el destino de publicación. Para verificar localmente ejecuta `npm.cmd test` y `npm.cmd run build:vercel`.
+
+En Inicio se muestra el perfil del programador con un enlace a su portafolio. En Servicios, los clientes pueden indicar una tecnología preferida en su solicitud o pedir orientación a la IA sobre HTML/CSS, Python, JavaScript, React + Vite u otra opción.

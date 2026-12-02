@@ -57,12 +57,56 @@ test("contact API rejects unsupported methods, invalid input, and foreign origin
   const invalidBody = await invoke(handler, { method: "POST", body: { name: "", email: "bad", message: "" } });
   assert.equal(invalidBody.statusCode, 400);
 
+  const invalidTechnology = await invoke(handler, {
+    method: "POST",
+    body: {
+      name: "Visitor",
+      email: "visitor@example.com",
+      message: "I need a website",
+      technology: "x".repeat(121)
+    }
+  });
+  assert.equal(invalidTechnology.statusCode, 400);
+
   const foreignOrigin = await invoke(handler, {
     method: "POST",
     headers: { origin: "https://attacker.example", host: "programstyle.vercel.app" },
     body: { name: "Visitor", email: "visitor@example.com", message: "Hello" }
   });
   assert.equal(foreignOrigin.statusCode, 403);
+});
+
+test("valid technology selection passes contact validation", async () => {
+  const handler = require("../api/contact-request");
+  const previousUri = process.env.MONGODB_URI;
+  delete process.env.MONGODB_URI;
+  try {
+    const response = await invoke(handler, {
+      method: "POST",
+      body: {
+        name: "Visitor",
+        email: "visitor@example.com",
+        message: "I need a website",
+        technology: "React + Vite"
+      }
+    });
+    assert.equal(response.statusCode, 503);
+    assert.match(response.body.error, /MONGODB_URI/);
+  } finally {
+    if (previousUri === undefined) delete process.env.MONGODB_URI;
+    else process.env.MONGODB_URI = previousUri;
+  }
+});
+
+test("services form offers the requested technologies and the home page links the developer portfolio", () => {
+  const services = fs.readFileSync(path.join(__dirname, "..", "html", "servicios.html"), "utf8");
+  const home = fs.readFileSync(path.join(__dirname, "..", "html", "index.html"), "utf8");
+  for (const option of ["HTML y CSS", "Python", "JavaScript", "React + Vite", "Otro (especificar en el mensaje)"]) {
+    assert.ok(services.includes(`>${option}</option>`), `Missing technology option: ${option}`);
+  }
+  assert.match(services, /podemos elegir contigo el lenguaje o las tecnologías/i);
+  assert.match(home, /https:\/\/portafoliobriangomez\.vercel\.app\//);
+  assert.match(home, /Perfil_Brian\.png/);
 });
 
 test("API CORS preflight allows only explicitly configured origins", async () => {

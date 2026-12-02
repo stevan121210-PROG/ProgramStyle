@@ -302,6 +302,69 @@ textarea {
     line-height: 1.7;
   }
 
+.developer-section {
+  padding: 3rem 0 5rem;
+}
+
+.developer-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid rgba(196, 154, 79, 0.3);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.developer-photo {
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.developer-info h3 {
+  margin-bottom: 0.75rem;
+  color: var(--color-accent-light);
+  font-size: 1.6rem;
+}
+
+.developer-info p {
+  margin-bottom: 0.85rem;
+  color: var(--color-muted);
+}
+
+.developer-info .developer-role {
+  color: var(--color-text);
+}
+
+.developer-portfolio-link {
+  display: inline-flex;
+  margin-top: 0.5rem;
+}
+
+.technology-notice {
+  max-width: 760px;
+  margin: 1.25rem auto 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 12px 12px 0;
+  background: rgba(196, 154, 79, 0.1);
+  color: var(--color-accent-light);
+  text-align: left;
+}
+
+.form-hint {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
 .catalog-card.special-offer {
   border-color: rgba(196, 154, 79, 0.5);
   background: rgba(196, 154, 79, 0.12);
@@ -1359,6 +1422,25 @@ input:disabled {
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+
+  .developer-section {
+    padding: 2rem 0 3rem;
+  }
+
+  .developer-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .developer-photo {
+    width: min(70vw, 220px);
+  }
+
+  .developer-portfolio-link {
+    justify-content: center;
   }
 
   .proyectos {

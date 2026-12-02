@@ -37,6 +37,9 @@
           Presentamos los paquetes de desarrollo empresarial de ProgramStyle.
           Los precios son sugeridos y pueden variar según urgencia, integraciones de IA y detalle del proyecto.
         </p>
+        <p class="technology-notice">
+          Después de contactarnos, podemos elegir contigo el lenguaje o las tecnologías más adecuadas para tu página web.
+        </p>
       </div>
     </section>
 
@@ -61,7 +64,7 @@
         <div id="public-ai-messages" class="admin-chat-messages" role="log" aria-live="polite" aria-label="Chat de asesoría web">
           <div class="chat-message assistant-message">
             <strong>ProgramStyle</strong>
-            <p>Cuéntame qué necesita tu negocio y te orientaré sobre nuestros servicios.</p>
+            <p>Cuéntame qué necesita tu negocio y te orientaré sobre nuestros servicios y las tecnologías que mejor se adapten.</p>
           </div>
         </div>
         <form id="public-ai-form" class="admin-chat-form">
@@ -112,6 +115,20 @@
             <select id="servicio" name="servicio" aria-label="Tipo de servicio">
               <option value="">Seleccione un plan</option>
             </select>
+          </div>
+
+          <div class="form-row">
+            <label for="tecnologia">Lenguaje o tecnología preferida</label>
+            <select id="tecnologia" name="tecnologia" aria-describedby="technology-help">
+              <option value="" selected>Selecciona una opción (opcional)</option>
+              <option value="No lo sé, necesito asesoría">Aún no lo sé / Quiero asesoría</option>
+              <option value="HTML y CSS">HTML y CSS</option>
+              <option value="Python">Python</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="React + Vite">React + Vite</option>
+              <option value="Otro (especificar en el mensaje)">Otro (especificar en el mensaje)</option>
+            </select>
+            <small class="form-hint" id="technology-help">Si eliges “Otro”, indícanos cuál en el mensaje. Si no tienes preferencia, te asesoramos.</small>
           </div>
 
           <div class="form-row">

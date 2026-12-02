@@ -738,6 +738,7 @@ async function updateContactRequests() {
         request.email,
         request.phone,
         request.service ? `Servicio: ${request.service}` : null,
+        request.technology ? `Lenguaje o tecnología: ${request.technology}` : null,
         request.created_at ? new Date(request.created_at).toLocaleString() : null
       ].filter(Boolean).join(" · ");
       const message = document.createElement("p");

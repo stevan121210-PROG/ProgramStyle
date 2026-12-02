@@ -15,7 +15,7 @@ ProgramStyleContent.load().then((siteContent) => {
   // Selecciona el contenedor donde se dibujarán las tarjetas del catálogo.
   const catalogoContainer = document.getElementById("catalogo-container");
 
-  function crearMensajeWhatsApp({ nombre, email, telefono, servicio, mensaje }) {
+  function crearMensajeWhatsApp({ nombre, email, telefono, servicio, tecnologia, mensaje }) {
     const resumen = [
       serviceContent.requestGreeting,
       "Me interesa conocer las opciones para mi proyecto.",
@@ -25,6 +25,7 @@ ProgramStyleContent.load().then((siteContent) => {
       `Correo: ${email}`,
       telefono ? `Teléfono: ${telefono}` : "Teléfono: No indicado",
       servicio ? `Servicio: ${servicio}` : "Servicio: No especificado",
+      tecnologia ? `Lenguaje o tecnología preferida: ${tecnologia}` : "Lenguaje o tecnología preferida: Sin preferencia",
       "",
       "*DETALLE DE LA SOLICITUD*",
       mensaje,
@@ -35,10 +36,10 @@ ProgramStyleContent.load().then((siteContent) => {
     return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(resumen)}`;
   }
 
-  function crearMensajeCorreo({ nombre, email, telefono, servicio, mensaje }) {
+  function crearMensajeCorreo({ nombre, email, telefono, servicio, tecnologia, mensaje }) {
     const asunto = encodeURIComponent(serviceContent.requestSubject);
     const cuerpo = encodeURIComponent(
-      `Nombre: ${nombre}\nCorreo: ${email}\nTeléfono: ${telefono || "No indicado"}\nServicio: ${servicio || "No especificado"}\n\nMensaje:\n${mensaje}`
+      `Nombre: ${nombre}\nCorreo: ${email}\nTeléfono: ${telefono || "No indicado"}\nServicio: ${servicio || "No especificado"}\nLenguaje o tecnología preferida: ${tecnologia || "Sin preferencia"}\n\nMensaje:\n${mensaje}`
     );
 
     return `mailto:${EMAIL_CONTACTO}?subject=${asunto}&body=${cuerpo}`;
@@ -246,20 +247,21 @@ ProgramStyleContent.load().then((siteContent) => {
         const email = document.getElementById("email").value.trim();
         const telefono = document.getElementById("telefono").value.trim();
         const servicio = document.getElementById("servicio").value;
+        const tecnologia = document.getElementById("tecnologia").value;
         const mensaje = document.getElementById("mensaje").value.trim();
 
         const mostrarEnlacesContacto = () => {
           const salto = document.createElement("br");
           const whatsappLink = document.createElement("a");
           whatsappLink.className = "btn btn-secondary form-contact-action";
-          whatsappLink.href = crearMensajeWhatsApp({ nombre, email, telefono, servicio, mensaje });
+          whatsappLink.href = crearMensajeWhatsApp({ nombre, email, telefono, servicio, tecnologia, mensaje });
           whatsappLink.target = "_blank";
           whatsappLink.rel = "noopener noreferrer";
           whatsappLink.textContent = "Continuar por WhatsApp";
 
           const emailLink = document.createElement("a");
           emailLink.className = "btn btn-secondary form-contact-action";
-          emailLink.href = crearMensajeCorreo({ nombre, email, telefono, servicio, mensaje });
+          emailLink.href = crearMensajeCorreo({ nombre, email, telefono, servicio, tecnologia, mensaje });
           emailLink.textContent = "Enviar por correo";
 
           feedback.append(salto, whatsappLink, document.createTextNode(" "), emailLink);
@@ -304,7 +306,7 @@ ProgramStyleContent.load().then((siteContent) => {
 
         try {
           await invokeFunction("contact-request", {
-            body: { name: nombre, email, phone: telefono, service: servicio, message: mensaje }
+            body: { name: nombre, email, phone: telefono, service: servicio, technology: tecnologia, message: mensaje }
           });
           mensajeExito("Tu solicitud quedó registrada en el panel Admin. Elige cómo quieres continuar:");
           form.reset();

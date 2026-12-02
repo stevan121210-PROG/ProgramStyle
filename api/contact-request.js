@@ -18,8 +18,9 @@ module.exports = async function handler(request, response) {
       return jsonResponse(response, 400, { error: "Revisa el nombre, el correo y el mensaje; todos son obligatorios." });
     }
     if ((body.phone !== undefined && body.phone !== "" && (typeof body.phone !== "string" || body.phone.length > 40)) ||
-        (body.service !== undefined && body.service !== "" && (typeof body.service !== "string" || body.service.length > 120))) {
-      return jsonResponse(response, 400, { error: "El teléfono o el servicio supera el tamaño permitido." });
+        (body.service !== undefined && body.service !== "" && (typeof body.service !== "string" || body.service.length > 120)) ||
+        (body.technology !== undefined && body.technology !== "" && (typeof body.technology !== "string" || body.technology.length > 120))) {
+      return jsonResponse(response, 400, { error: "El teléfono, el servicio o la tecnología supera el tamaño permitido." });
     }
     if (!(await checkRateLimit("contact-request", request, 5, 900))) {
       return jsonResponse(response, 429, { error: "Se alcanzó el límite temporal de solicitudes. Inténtalo más tarde." });
@@ -32,6 +33,7 @@ module.exports = async function handler(request, response) {
       email: body.email.trim().toLowerCase(),
       phone: typeof body.phone === "string" ? body.phone.trim() || null : null,
       service: typeof body.service === "string" ? body.service.trim() || null : null,
+      technology: typeof body.technology === "string" ? body.technology.trim() || null : null,
       message: body.message.trim(),
       status: "new",
       created_at: createdAt
