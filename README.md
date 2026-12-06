@@ -19,6 +19,10 @@ Sitio multipágina de ProgramStyle configurado para desplegarse íntegramente en
 5. Si cambiaste variables de entorno después del primer despliegue, vuelve a desplegar para que el frontend se compile con las variables públicas actualizadas.
 6. Después de validar Vercel, desactiva GitHub Pages en **GitHub → Settings → Pages** para que el sitio antiguo no siga sirviéndose por separado.
 
+## Analítica web de Vercel
+
+El paquete `@vercel/analytics` registra visitas en Inicio y Servicios. En el proyecto de Vercel, abre **Analytics** y pulsa **Enable**; después despliega estos cambios. Admin queda fuera de la medición. La analítica no muestra datos históricos y puede tardar un momento en reflejar las visitas nuevas.
+
 La aplicación es multipágina y conserva rutas normales para Inicio, Servicios y Admin. El build de Vercel usa el modo `vercel`, que conecta el frontend con las funciones `/api/*` del mismo deployment; no necesita `VITE_API_BASE_URL` ni una URL separada para la API.
 
 ## Desarrollo local

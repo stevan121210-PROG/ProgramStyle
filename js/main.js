@@ -1,4 +1,7 @@
+import { inject } from "@vercel/analytics";
 import { ProgramStyleContent } from "./site-content.js";
+
+inject();
 
 const SITE_BASE_PATH = import.meta.env.BASE_URL;
 

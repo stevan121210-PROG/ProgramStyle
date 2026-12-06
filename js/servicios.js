@@ -1,5 +1,8 @@
+import { inject } from "@vercel/analytics";
 import { ProgramStyleContent } from "./site-content.js";
 import { invokeFunction, supabase, supabaseConfigError } from "./supabase-client.js";
+
+inject();
 
 ProgramStyleContent.load().then((siteContent) => {
   const serviceContent = siteContent.services;
