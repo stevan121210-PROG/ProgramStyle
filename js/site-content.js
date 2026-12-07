@@ -31,6 +31,13 @@ import { invokeFunction, supabase, supabaseConfigError, useVercelApi } from "./s
           url: "https://tupilaracompanamiento.vercel.app/",
           image: "../assets/img/Tupilar_referencia.png",
           alt: "Tu Pilar Asesorías y Soluciones proyecto web"
+        },
+        {
+          name: "MC Maribel Cañón",
+          description: "Sitio web para un espacio de estética y cosmetología con servicios de cuidado facial, depilación y cejas.",
+          url: "https://mcmaribelcosmetologia.vercel.app/",
+          image: "../assets/img/MC_maribelcañon_referencia.png",
+          alt: "Sitio web de MC Maribel Cañón, estética y cosmetología"
         }
       ]
     },
@@ -129,6 +136,12 @@ import { invokeFunction, supabase, supabaseConfigError, useVercelApi } from "./s
 
   function migrate(value) {
     const content = clone(value);
+    const maribelProject = DEFAULT_CONTENT.home.projects.find((project) =>
+      project.url === "https://mcmaribelcosmetologia.vercel.app/"
+    );
+    if (!content.home.projects.some((project) => project.url === maribelProject.url)) {
+      content.home.projects.push(clone(maribelProject));
+    }
     if (content.services.email?.trim().toLowerCase() === "stevan121210@gmail.com") {
       content.services.email = "programstyle1212@gmail.com";
     }

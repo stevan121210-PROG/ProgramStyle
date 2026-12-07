@@ -109,6 +109,15 @@ test("services form offers the requested technologies and the home page links th
   assert.match(home, /Perfil_Brian\.png/);
 });
 
+test("home project defaults include MC Maribel Cañón and its existing reference image", () => {
+  const content = fs.readFileSync(path.join(__dirname, "..", "js", "site-content.js"), "utf8");
+  const imagePath = path.join(__dirname, "..", "assets", "img", "MC_maribelcañon_referencia.png");
+
+  assert.ok(content.includes("https://mcmaribelcosmetologia.vercel.app/"));
+  assert.ok(content.includes("../assets/img/MC_maribelcañon_referencia.png"));
+  assert.ok(fs.existsSync(imagePath));
+});
+
 test("API CORS preflight allows only explicitly configured origins", async () => {
   const handler = require("../api/contact-request");
   const previousOrigins = process.env.ALLOWED_ORIGINS;
